@@ -1,68 +1,179 @@
-
 import CaseStudyLayout from '../../components/CaseStudyLayout'
 
-const productFlow = [
-  { number: '01', title: 'WHAT I HAVE', detail: 'Start with available ingredients.' },
-  { number: '02', title: 'UNDERSTAND INPUT', detail: 'Interpret the ingredients.' },
-  { number: '03', title: 'GENERATE POSSIBILITIES', detail: 'Explore recipe options.' },
-  { number: '04', title: 'CHOOSE RECIPE', detail: 'Select what to prepare.' },
-  { number: '05', title: 'COOK', detail: 'Turn the idea into a meal.' },
-]
+const ASSET = '/Images/masalamind'
 
-const screenshots = [
+const screens = {
+  splash: `${ASSET}/01-splash.png`,
+  home: `${ASSET}/02-home.png`,
+  ingredients: `${ASSET}/03-add-ingredients.png`,
+  recipes: `${ASSET}/04-suggested-recipes.png`,
+  details: `${ASSET}/05-recipe-details.png`,
+  hindi: `${ASSET}/06-hindi-interface.png`,
+}
+
+const problems = [
   {
     number: '01',
-    title: 'HOME SCREEN',
-    detail: 'The starting point of the kitchen assistant.',
+    title: 'Repetitive meal choices',
+    description: 'Falling back on familiar dishes because discovering alternatives takes effort.',
+    accent: 'orange',
   },
   {
     number: '02',
-    title: 'ENTER INGREDIENTS',
-    detail: 'Add the ingredients already available.',
+    title: 'Underutilised ingredients',
+    description: 'Having groceries available but not recognising all the different meals that can be made with them.',
+    accent: 'purple',
   },
   {
     number: '03',
-    title: 'SUGGESTED RECIPES',
-    detail: 'Explore recipes based on available ingredients.',
-  },
-  {
-    number: '04',
-    title: 'RECIPE DETAILS',
-    detail: 'Review the selected recipe before cooking.',
-  },
-  {
-    number: '05',
-    title: 'HINDI INTERFACE',
-    detail: 'The application with Hindi language enabled.',
+    title: 'Budget constraints',
+    description: 'Wanting to try something different without constantly spending on additional groceries.',
+    accent: 'pink',
   },
 ]
 
-function ScreenshotPlaceholder({ number, title, detail }) {
+const pantryItems = ['Paneer', 'Tomato', 'Onion', 'Potato', 'Pulses', 'Eggs']
+
+const productFlow = [
+  {
+    number: '01',
+    title: 'What I Have',
+    description: 'Select available ingredients via search or Quick Add, and set how many people you are cooking for.',
+    note: 'INPUT & SERVINGS',
+  },
+  {
+    number: '02',
+    title: 'Understand Input',
+    description: 'Structure selected pantry items, scanned ingredients and serving count into a clear cooking context.',
+    note: 'CONTEXT MAPPING',
+  },
+  {
+    number: '03',
+    title: 'Generate Possibilities',
+    description: 'Surface practical recipe recommendations built around groceries already sitting in the kitchen.',
+    note: 'RECOMMENDATIONS',
+  },
+  {
+    number: '04',
+    title: 'Choose Recipe',
+    description: 'Compare options using Cook Score and transparent Available vs. Missing ingredient counts.',
+    note: 'SCORE & AVAILABILITY',
+  },
+  {
+    number: '05',
+    title: 'Cook',
+    description: 'Follow numbered cooking steps with scaled quantities, total time and English/Hindi support.',
+    note: 'GUIDED EXECUTION',
+  },
+]
+
+const coreCapabilities = [
+  {
+    number: 'CORE 01',
+    title: 'Ingredient selection via search & Quick Add',
+    description: 'Add available kitchen staples in seconds using instant search or one-tap Quick Add ingredient tiles.',
+  },
+  {
+    number: 'CORE 02',
+    title: 'Ingredient-based recipe discovery',
+    description: 'Explore meal ideas anchored to the groceries already in your kitchen, breaking repetitive weekly routines.',
+  },
+  {
+    number: 'CORE 03',
+    title: 'Hybrid Cook Score & ingredient availability',
+    description: 'See a Cook Score alongside clear Available at home and Missing ingredient counts to assess recipe feasibility.',
+  },
+  {
+    number: 'CORE 04',
+    title: 'Serving-size selection & quantity adjustment',
+    description: 'Choose how many people you are cooking for and adjust ingredient quantities to match the serving size.',
+  },
+  {
+    number: 'CORE 05',
+    title: 'Step-by-step guided cooking',
+    description: 'Follow clear, numbered cooking instructions designed for quick scanning while preparing a meal.',
+  },
+  {
+    number: 'CORE 06',
+    title: 'Cooking time & timer assistance',
+    description: 'Check total preparation and cooking time upfront, with step-level timing cues and timer assistance.',
+  },
+]
+
+const supportingCapabilities = [
+  {
+    title: 'AI-powered individual ingredient scanning',
+    description: 'Identify a single ingredient with the camera as a quick alternative to typing.',
+  },
+  {
+    title: 'AI-powered multiple ingredient scanning',
+    description: 'Recognise several groceries in one frame to speed up kitchen check-in.',
+  },
+  {
+    title: 'English / Hindi translation',
+    description: 'Switch between EN and हिंदी to read ingredient lists and cooking steps in a familiar language.',
+  },
+]
+
+const staticLimitations = [
+  'A fixed catalogue can leave gaps when users combine everyday regional staples in unexpected ways.',
+  'Exact-keyword filters may return no results when a secondary ingredient is missing or named differently.',
+  'Pre-authored instructions need additional work to adapt smoothly across serving sizes and languages.',
+]
+
+const generativeBenefits = [
+  'Generative AI can propose diverse dish possibilities from the ingredients a user has available.',
+  'Application-side logic is intended to handle ingredient matching and availability consistently.',
+  'The combination aims to provide creative variety without asking AI to invent readiness calculations.',
+]
+
+const learnings = [
+  {
+    title: 'Restraint makes AI more trustworthy:',
+    description: 'Pairing generative recipe ideas with deterministic ingredient matching helps prevent contradictory Cook Scores and builds confidence.',
+  },
+  {
+    title: 'Clarity on what is missing matters as much as what matches:',
+    description: 'Separating Available at home from Missing ingredients helps cooks decide without surprises during preparation.',
+  },
+  {
+    title: 'Localisation works best as structural parity:',
+    description: 'English and Hindi states should share the same layout so bilingual cooking remains familiar and effortless.',
+  },
+]
+
+const roadmap = [
+  { title: 'Smart kitchen inventory', description: 'Persistent pantry tracking across cooking sessions.' },
+  { title: 'Grocery reminders', description: 'Gentle restock nudges for frequently missing staples.' },
+  { title: 'Nutrition-based recommendations', description: 'Filter suggestions around protein or dietary goals.' },
+  { title: 'Meal categories', description: 'Browse dedicated breakfast, lunch and dinner ideas.' },
+  { title: 'Mood-based discovery', description: 'Match comfort meals or quick fixes to the moment.' },
+]
+
+function SectionLabel({ children, tone = 'light' }) {
   return (
-    <figure className="mm-screenshot-card">
-      <div className="mm-screenshot-top">
-        <span>SCREEN // {number}</span>
-        <span>IMAGE SLOT</span>
+    <div className={`mmv-section-label mmv-label-${tone}`}>
+      <span aria-hidden="true" className="mmv-label-mark" />
+      <span>{children}</span>
+    </div>
+  )
+}
+
+function ScreenCard({ number, eyebrow, title, description, src, alt, className = '' }) {
+  return (
+    <figure className={`mmv-screen-card ${className}`}>
+      <div className="mmv-screen-card-top">
+        <span>{number} / {eyebrow}</span>
+        <span>APP SCREEN</span>
       </div>
-
-      <div className="mm-phone-placeholder">
-        <div className="mm-phone-top">
-          <span>9:41</span>
-          <span>● ● ●</span>
+      <div className="mmv-device-stage">
+        <div className="mmv-device-frame">
+          <img src={src} alt={alt} loading="lazy" />
         </div>
-
-        <div className="mm-placeholder-content">
-          <span className="mm-placeholder-number">{number}</span>
-          <strong>APP SCREENSHOT</strong>
-          <span>ACTUAL UI IMAGE TO BE ADDED</span>
-        </div>
-
-        <div className="mm-phone-bottom" />
       </div>
-
-      <figcaption>
-        <strong>{title}</strong>
-        <span>{detail}</span>
+      <figcaption className="mmv-screen-caption">
+        <span className="mmv-caption-title">{title}</span>
+        <span>{description}</span>
       </figcaption>
     </figure>
   )
@@ -73,415 +184,379 @@ function MasalaMind() {
     <CaseStudyLayout
       number="01"
       projectName="MASALAMIND"
-      category="AI × PRODUCT DESIGN"
+      category="PRODUCT DESIGN × AI"
       nextProjectName="MONTRA"
       nextProjectHref="/work/montra"
     >
-      <article className="mm-case-study">
-
+      <article className="mmv-case-study">
         {/* HERO */}
+        <section className="mmv-hero-section">
+          <div className="mmv-container mmv-hero-grid">
+            <div className="mmv-hero-copy">
+              <SectionLabel>CASE STUDY 01 / PRODUCT DESIGN</SectionLabel>
+              <p className="mmv-eyebrow">AN INGREDIENT-FIRST COOKING ASSISTANT</p>
+              <h1>Masalamind</h1>
+              <h2>Your groceries deserve a plot twist.</h2>
+              <p className="mmv-hero-description">
+                An ingredient-first cooking assistant that helps people break repetitive meal routines by discovering affordable new dishes using ingredients they already have.
+              </p>
 
-        <section className="mm-hero">
-          <div className="mm-hero-copy">
-            <span className="mm-section-label">
-              PROJECT 01 / AI × PRODUCT DESIGN
-            </span>
-
-            <p className="mm-eyebrow">
-              AN INDIAN KITCHEN ASSISTANT
-            </p>
-
-            <h1>MASALAMIND<span>.</span></h1>
-
-            <p className="mm-hero-description">
-              Discover more meals using the ingredients you
-              already have.
-            </p>
-
-            <div className="mm-tech-tags">
-              <span>FLUTTER</span>
-              <span>OPENROUTER API</span>
-              <span>GOOGLE GEMINI</span>
-              <span>GOOGLE SHEETS</span>
-            </div>
-          </div>
-
-          <div className="mm-hero-visual">
-            <span className="mm-visual-label">
-              PRODUCT VISUAL / IMAGE SLOT
-            </span>
-            <div className="mm-hero-image-placeholder">
-              <span>MASALAMIND</span>
-              <strong>APP PREVIEW</strong>
-              <small>ACTUAL PRODUCT IMAGE TO BE ADDED</small>
-            </div>
-            <span className="mm-hero-sticker">COOK SOMETHING DIFFERENT ↗</span>
-          </div>
-        </section>
-
-        {/* PROBLEM DISCOVERY */}
-
-        <section className="mm-section">
-          <span className="mm-section-label">
-            01 / PROBLEM DISCOVERY
-          </span>
-
-          <h2>THE EVERYDAY QUESTION: WHAT SHOULD I COOK TODAY?</h2>
-
-          <div className="mm-two-column">
-            <p>
-              While living alone in a flat, I often struggled with
-              deciding what to cook. I had a limited grocery budget
-              and a limited selection of vegetables, cereals and
-              masalas.
-            </p>
-
-            <p>
-              The bigger frustration was repetition. I wanted to
-              discover different meals using the ingredients I
-              already had instead of repeatedly preparing the same
-              dishes or buying new ingredients.
-            </p>
-          </div>
-
-          <blockquote className="mm-problem-quote">
-            HOW MIGHT I HELP PEOPLE LIVING ALONE DISCOVER
-            DIFFERENT MEALS USING THE INGREDIENTS THEY ALREADY HAVE?
-          </blockquote>
-
-          <div className="mm-insight-strip">
-            <span>THE CORE INSIGHT</span>
-            <strong>
-              The problem wasn't always a lack of ingredients.
-              It was a lack of ideas for using them differently.
-            </strong>
-          </div>
-        </section>
-
-        {/* AUDIENCE */}
-
-        <section className="mm-section mm-audience-section">
-          <span className="mm-section-label">
-            02 / WHO IS IT FOR?
-          </span>
-
-          <h2>PEOPLE LIVING ON THEIR OWN.</h2>
-
-          <p className="mm-section-intro">
-            People who manage their own cooking and groceries,
-            often with limited budgets and ingredients.
-          </p>
-
-          <div className="mm-audience-grid">
-            <div>
-              <span>01</span>
-              <strong>STUDENTS</strong>
-              <p>Managing meals alongside college routines.</p>
+              <dl className="mmv-meta-grid">
+                <div><dt>Category</dt><dd>Food &amp; Cooking</dd></div>
+                <div><dt>Platform</dt><dd>Mobile Application</dd></div>
+                <div><dt>Focus</dt><dd>Product Design</dd></div>
+                <div><dt>Core Experience</dt><dd>Ingredient-first Discovery</dd></div>
+              </dl>
             </div>
 
-            <div>
-              <span>02</span>
-              <strong>BACHELORS</strong>
-              <p>Making everyday food decisions independently.</p>
-            </div>
-
-            <div>
-              <span>03</span>
-              <strong>PG RESIDENTS</strong>
-              <p>Working with limited kitchen resources.</p>
-            </div>
-
-            <div>
-              <span>04</span>
-              <strong>PEOPLE LIVING ALONE</strong>
-              <p>Looking for variety from available ingredients.</p>
-            </div>
-          </div>
-        </section>
-
-        {/* PRODUCT IDEA */}
-
-        <section className="mm-section">
-          <span className="mm-section-label">
-            03 / THE PRODUCT IDEA
-          </span>
-
-          <h2>TURN EXISTING INGREDIENTS INTO MORE POSSIBILITIES.</h2>
-
-          <p className="mm-section-intro">
-            MasalaMind helps users move from knowing what they have
-            to exploring what they can cook with it.
-          </p>
-
-          <div className="mm-flow">
-            {productFlow.map((step, index) => (
-              <div className="mm-flow-step" key={step.number}>
-                <span className="mm-flow-number">{step.number}</span>
-                <strong>{step.title}</strong>
-                <p>{step.detail}</p>
-                {index < productFlow.length - 1 && (
-                  <span className="mm-flow-arrow">↓</span>
-                )}
+            <div className="mmv-hero-visual">
+              <div className="mmv-figure-heading">
+                <span>FIG. 01 — CORE PRODUCT FLOW</span>
+                <span>MOBILE UI</span>
               </div>
-            ))}
+              <div className="mmv-hero-stage">
+                <div className="mmv-hero-phone mmv-hero-phone-back">
+                  <img src={screens.recipes} alt="MasalaMind suggested recipes screen" />
+                </div>
+                <div className="mmv-hero-phone mmv-hero-phone-front">
+                  <img src={screens.home} alt="MasalaMind home screen" />
+                </div>
+              </div>
+              <div className="mmv-figure-footer">
+                <span>01 HOME → 04 SUGGESTED RECIPES</span>
+                <span>ANDROID UI</span>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* KEY FEATURES */}
-
-        <section className="mm-section mm-features-section">
-          <span className="mm-section-label">
-            04 / PRODUCT EXPERIENCE
-          </span>
-
-          <h2>SMALL FEATURES. PRACTICAL KITCHEN DECISIONS.</h2>
-
-          <div className="mm-feature-grid">
-
-            <article className="mm-feature-card mm-feature-score">
-              <span className="mm-feature-number">FEATURE // 01</span>
-
-              <div className="mm-feature-graphic">
-                <span>COOK</span>
-                <strong>SCORE</strong>
-                <small>INGREDIENT AVAILABILITY</small>
+        {/* 02 — PROBLEM DISCOVERY */}
+        <section className="mmv-section mmv-section-base" id="overview">
+          <div className="mmv-container mmv-section-stack">
+            <div className="mmv-problem-intro">
+              <div className="mmv-problem-copy">
+                <SectionLabel>02 / PROBLEM DISCOVERY</SectionLabel>
+                <h2>It wasn't about finding recipes. It was about figuring out what else to cook.</h2>
+                <div className="mmv-body-stack">
+                  <p>The idea behind MasalaMind started with a personal experience of moving away from home and managing everyday cooking independently.</p>
+                  <p>Initially, cooking meant figuring out groceries, learning unfamiliar recipes and managing food expenses.</p>
+                  <p className="mmv-strong-copy">But another problem gradually became more apparent: even with ingredients already available in the kitchen, everyday meals kept revolving around the same familiar dishes.</p>
+                  <p>Trying something different often meant finding a new recipe, purchasing additional groceries and figuring out how to prepare it.</p>
+                </div>
               </div>
 
-              <h3>COOK SCORE</h3>
+              <figure className="mmv-context-figure">
+                <div className="mmv-figure-heading">
+                  <span>FIG. 02 — EVERYDAY CONTEXT</span>
+                  <span>KITCHEN REALITY</span>
+                </div>
+                <div className="mmv-pantry-board" aria-label="Example ingredients already available in a home kitchen">
+                  <div className="mmv-pantry-board-intro">
+                    <span>WHAT'S ALREADY IN THE KITCHEN?</span>
+                    <strong>Everyday ingredients.</strong>
+                    <p>A few familiar staples can lead to more than the same familiar meals.</p>
+                  </div>
+                  <div className="mmv-pantry-items">
+                    {pantryItems.map((item, index) => (
+                      <span className={`mmv-pantry-item mmv-pantry-item-${index + 1}`} key={item}>{item}</span>
+                    ))}
+                  </div>
+                  <div className="mmv-pantry-board-note">THE OPPORTUNITY: DISCOVER NEW COMBINATIONS BEFORE BUYING MORE.</div>
+                </div>
+                <figcaption>Same pantry staples. More possibilities to explore.</figcaption>
+              </figure>
+            </div>
 
-              <p>
-                A quick signal showing how many of the recipe's
-                required ingredients the user already has versus
-                what may need to be purchased.
-              </p>
+            <div className="mmv-problem-grid">
+              {problems.map((problem) => (
+                <article className={`mmv-problem-card mmv-accent-${problem.accent}`} key={problem.number}>
+                  <div className="mmv-card-topline">
+                    <span>{problem.number}</span>
+                  </div>
+                  <h3>{problem.title}</h3>
+                  <p>{problem.description}</p>
+                  <span className="mmv-accent-bar" />
+                </article>
+              ))}
+            </div>
 
-              <span className="mm-feature-note">
-                A PRACTICAL RECIPE READINESS SIGNAL
-              </span>
-            </article>
+            <div className="mmv-insight-banner">
+              <span className="mmv-insight-label">KEY INSIGHT</span>
+              <p>“The ingredients were already there. The possibilities weren't obvious.”</p>
+            </div>
 
-            <article className="mm-feature-card mm-feature-language">
-              <span className="mm-feature-number">FEATURE // 02</span>
-
-              <div className="mm-language-graphic">
-                <span className="mm-language-active">ENGLISH</span>
-                <span>हिंदी</span>
+            <div className="mmv-question-wrap">
+              <div className="mmv-question-card">
+                <div className="mmv-question-heading">
+                  <span>CENTRAL DESIGN QUESTION</span>
+                </div>
+                <p>“How might we help people who cook for themselves break out of repetitive meal routines by discovering affordable new dishes using ingredients they already have?”</p>
               </div>
-
-              <h3>HINDI / ENGLISH</h3>
-
-              <p>
-                A language toggle that allows users to switch
-                between Hindi and English.
-              </p>
-
-              <span className="mm-feature-note">
-                TWO LANGUAGE OPTIONS
-              </span>
-            </article>
-
+            </div>
           </div>
         </section>
 
-        {/* WHY AI */}
+        {/* 03 — WHO IS IT FOR */}
+        <section className="mmv-section mmv-section-pink" id="audience">
+          <div className="mmv-container mmv-section-stack">
+            <div className="mmv-section-heading-block">
+              <SectionLabel>03 / WHO IS IT FOR?</SectionLabel>
+              <h2>Designed for cooks who already know the basics—but are tired of their own rotation.</h2>
+            </div>
 
-        <section className="mm-section mm-ai-section">
-          <span className="mm-section-label">
-            05 / WHY GENERATIVE AI?
-          </span>
+            <div className="mmv-audience-grid">
+              <article className="mmv-persona-card">
+                <div className="mmv-card-dark-heading">
+                  <span>PRIMARY USER ARCHETYPE</span>
+                </div>
+                <div className="mmv-persona-content">
+                  <h3>The Routine-Weary Everyday Cook</h3>
+                  <p>Budget-conscious students and young professionals living away from home who already cook their own meals, yet keep falling back on the same handful of dishes because discovering new combinations from existing groceries feels like extra work.</p>
+                  <dl className="mmv-persona-traits">
+                    <div><dt>Kitchen Skill</dt><dd>Already cooks regularly</dd></div>
+                    <div><dt>Spending Habit</dt><dd>Budget-conscious</dd></div>
+                    <div><dt>Core Friction</dt><dd>Meal fatigue, not skill</dd></div>
+                  </dl>
+                </div>
+              </article>
 
-          <h2>WHY NOT JUST USE A STATIC RECIPE DATABASE?</h2>
+              <article className="mmv-positioning-card">
+                <SectionLabel tone="purple">AUDIENCE POSITIONING</SectionLabel>
+                <h3>Not built exclusively for first-time cooks</h3>
+                <p>While beginners can still follow the step-by-step instructions, MasalaMind is anchored around people who already manage their own kitchen and groceries. They do not need another culinary textbook—they need a fast way to see fresh possibilities in the ingredients they already bought.</p>
+                <div className="mmv-positioning-footer">
+                  <strong>Use what is on hand first</strong>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
 
-          <p className="mm-section-intro">
-            The product idea needed more than retrieving a fixed
-            recipe whenever a user entered an ingredient.
-          </p>
+        {/* 04 — PRODUCT IDEA */}
+        <section className="mmv-section mmv-section-base" id="product-idea">
+          <div className="mmv-container mmv-section-stack">
+            <div className="mmv-section-heading-block">
+              <SectionLabel>04 / THE PRODUCT IDEA</SectionLabel>
+              <h2>Flipping the recipe search: start with your kitchen, not a craving.</h2>
+              <p className="mmv-section-intro">Instead of asking users to browse endless feeds and then shop for missing groceries, MasalaMind structures the entire journey around five consecutive stages.</p>
+            </div>
 
-          <div className="mm-ai-comparison">
+            <div className="mmv-flow-grid">
+              {productFlow.map((step, index) => (
+                <article className={`mmv-flow-card ${index === productFlow.length - 1 ? 'mmv-flow-card-final' : ''}`} key={step.number}>
+                  <div className="mmv-flow-top"><span>{step.number}</span></div>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                  <span className="mmv-flow-note">{step.note}</span>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-            <article className="mm-ai-card mm-static-card">
-              <span>APPROACH 01</span>
-              <h3>STATIC DATABASE</h3>
-
-              <div className="mm-static-visual">
-                <div>INGREDIENTS</div>
-                <span>↓</span>
-                <div>PREDEFINED RECIPES</div>
+        {/* 05 — PRODUCT EXPERIENCE */}
+        <section className="mmv-section mmv-section-pink" id="product-experience">
+          <div className="mmv-container mmv-section-stack">
+            <div className="mmv-section-heading-row">
+              <div>
+                <SectionLabel>05 / PRODUCT EXPERIENCE</SectionLabel>
+                <h2>Core discovery and guided cooking, supported by quick capture and localisation.</h2>
               </div>
+              <span className="mmv-side-note">PRIMARY WORKFLOW</span>
+            </div>
 
-              <p>
-                Returns options from an existing, predefined
-                collection of stored recipes.
-              </p>
-            </article>
+            <div className="mmv-capability-heading">
+              <strong>CORE CAPABILITIES</strong>
+              <span>What powers the everyday experience</span>
+            </div>
+            <div className="mmv-capability-grid">
+              {coreCapabilities.map((feature) => (
+                <article className="mmv-capability-card" key={feature.number}>
+                  <div className="mmv-capability-top"><span>{feature.number}</span></div>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.description}</p>
+                  <span className="mmv-capability-rule" />
+                </article>
+              ))}
+            </div>
 
-            <article className="mm-ai-card mm-generative-card">
-              <span>APPROACH 02</span>
-              <h3>GENERATIVE AI</h3>
+            <div className="mmv-capability-heading mmv-support-heading">
+              <strong>SUPPORTING CAPABILITIES</strong>
+              <span>Accelerators &amp; accessibility</span>
+            </div>
+            <div className="mmv-support-grid">
+              {supportingCapabilities.map((feature, index) => (
+                <article className="mmv-support-card" key={feature.title}>
+                  <div className="mmv-capability-top"><span>SUPPORTING {String(index + 1).padStart(2, '0')}</span></div>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-              <div className="mm-generative-visual">
-                <div>INGREDIENTS</div>
-                <span>↓</span>
-                <div>AI INTERPRETATION</div>
-                <span>↓</span>
-                <div>RECIPE POSSIBILITIES</div>
+        {/* 06 — STATIC VS AI */}
+        <section className="mmv-section mmv-section-base" id="ai-vs-static">
+          <div className="mmv-container mmv-section-stack">
+            <div className="mmv-section-heading-block">
+              <SectionLabel>06 / STATIC DATABASE VS. GENERATIVE AI</SectionLabel>
+              <h2>Why a static recipe catalogue wasn't enough—and where AI stops.</h2>
+            </div>
+
+            <div className="mmv-principle-banner">
+              <span>GUIDING PRINCIPLE</span>
+              <p>“Use AI where flexible generation adds value. Don't use it just for the sake of using AI.”</p>
+            </div>
+
+            <div className="mmv-ai-comparison">
+              <article className="mmv-ai-card">
+                <div className="mmv-ai-card-heading"><h3>Static Recipe Database</h3><span>RIGID LOOKUP</span></div>
+                <ul>
+                  {staticLimitations.map((item) => <li key={item}><span className="mmv-list-marker" aria-hidden="true" /><p>{item}</p></li>)}
+                </ul>
+              </article>
+              <article className="mmv-ai-card mmv-ai-card-highlight">
+                <div className="mmv-ai-card-heading"><h3>Generative AI + Deterministic Logic</h3><span>MASALAMIND MODEL</span></div>
+                <ul>
+                  {generativeBenefits.map((item) => <li key={item}><span className="mmv-list-marker" aria-hidden="true" /><p>{item}</p></li>)}
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* 07 — IMPLEMENTATION DECISIONS */}
+        <section className="mmv-section mmv-section-pink" id="implementation-decisions">
+          <div className="mmv-container mmv-section-stack">
+            <div className="mmv-section-heading-block">
+              <SectionLabel>07 / IMPLEMENTATION DECISIONS</SectionLabel>
+              <h2>AI for Generation. Logic for Correctness.</h2>
+              <p className="mmv-section-intro">Asking an AI model to guess readiness percentages or track which pantry items are missing introduces subtle contradictions. The architectural intent is to separate creative recipe generation from deterministic application logic so the interface stays grounded and scannable.</p>
+            </div>
+
+            <div className="mmv-decision-grid">
+              <article className="mmv-decision-card">
+                <div className="mmv-decision-card-heading"><span>PROPOSED COOK SCORE LOGIC</span></div>
+                <h3>Ingredient-based feasibility, separate from recipe quality</h3>
+                <p>The hybrid Cook Score is a proposed product logic—awaiting full validation—designed to communicate ingredient-based recipe feasibility rather than taste, nutrition or overall recipe quality.</p>
+                <ul className="mmv-decision-points">
+                  <li>Essential ingredients carry greater weight than supporting pantry staples.</li>
+                  <li>Optional additions do not reduce the proposed score.</li>
+                </ul>
+              </article>
+              <article className="mmv-decision-card">
+                <div className="mmv-decision-card-heading"><span>MISSING-INGREDIENT PRESENTATION</span></div>
+                <h3>Available at home vs. Missing ingredients</h3>
+                <p>Instead of burying missing items inside a long paragraph, Recipe Details separates ingredients into two scannable groups: what is already available at home and what is missing, each with quantities scaled to the chosen serving size.</p>
+                <div className="mmv-availability-preview">
+                  <span><i className="mmv-dot mmv-dot-green" /> Available at home</span>
+                  <span><i className="mmv-dot mmv-dot-orange" /> Missing ingredients</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* 08 — PRODUCT INTERFACE */}
+        <section className="mmv-section mmv-section-base" id="product-interface">
+          <div className="mmv-container mmv-section-stack">
+            <div className="mmv-section-heading-block">
+              <SectionLabel>08 / PRODUCT INTERFACE</SectionLabel>
+              <h2>Six approved mobile screens from kitchen check-in to bilingual cooking.</h2>
+            </div>
+
+            <div className="mmv-showcase-group">
+              <div className="mmv-showcase-heading"><span>01–02 / INTRODUCTORY PAIR</span><strong>Arrival &amp; dual entry</strong></div>
+              <div className="mmv-showcase-grid mmv-showcase-two">
+                <ScreenCard number="01" eyebrow="INTRO & SPLASH" title="Warm Brand Arrival" description="Sets MasalaMind's approachable culinary tone before transitioning into kitchen discovery." src={screens.splash} alt="MasalaMind splash screen with orange gradient and wordmark" />
+                <ScreenCard number="02" eyebrow="HOME" title="Start With What's Inside" description="Focuses the user on adding ingredients manually as the primary action, with camera scanning available below." src={screens.home} alt="MasalaMind home screen with Add Ingredients and Scan Ingredients actions" />
               </div>
-
-              <p>
-                Interprets ingredient combinations and generates
-                recipe possibilities beyond a fixed list.
-              </p>
-            </article>
-
-          </div>
-
-          <div className="mm-ai-takeaway">
-            <span>THE DESIGN RATIONALE</span>
-            <strong>
-              USE AI WHERE FLEXIBLE GENERATION ADDS VALUE.
-              DON'T USE IT JUST FOR THE SAKE OF USING AI.
-            </strong>
-          </div>
-        </section>
-
-        {/* IMPLEMENTATION DECISIONS */}
-
-        <section className="mm-section">
-          <span className="mm-section-label">
-            06 / IMPLEMENTATION DECISIONS
-          </span>
-
-          <h2>AI FOR GENERATION. LOGIC FOR CORRECTNESS.</h2>
-
-          <p className="mm-section-intro">
-            Not every part of a product needs to be handled by
-            a generative model.
-          </p>
-
-          <div className="mm-decision-grid">
-            <article className="mm-decision-card">
-              <span>GENERATIVE AI</span>
-              <h3>INTERPRET &amp; GENERATE</h3>
-              <p>
-                Used for interpreting ingredient combinations and
-                generating recipe possibilities.
-              </p>
-            </article>
-
-            <div className="mm-decision-connector">+</div>
-
-            <article className="mm-decision-card">
-              <span>APPLICATION LOGIC</span>
-              <h3>EXACT INGREDIENT MATCHING</h3>
-              <p>
-                Flutter logic uses the available
-                <code>widget.userIngredients</code> input for
-                deterministic ingredient matching.
-              </p>
-            </article>
-          </div>
-
-          <div className="mm-conditional-card">
-            <span>INTERFACE DECISION</span>
-            <strong>SHOW MISSING INGREDIENTS WHEN THEY MATTER.</strong>
-            <p>
-              Missing-ingredient information is presented conditionally,
-              keeping the recipe experience focused on what the user
-              needs to know.
-            </p>
-          </div>
-        </section>
-
-        {/* APPLICATION SHOWCASE */}
-
-        <section className="mm-section mm-showcase-section">
-          <span className="mm-section-label">
-            07 / THE PRODUCT INTERFACE
-          </span>
-
-          <h2>FROM INGREDIENTS TO RECIPE POSSIBILITIES.</h2>
-
-          <p className="mm-section-intro">
-            The actual application screens will be integrated here
-            during the asset-integration phase. The screen frames
-            and layout are being prepared now.
-          </p>
-
-          <div className="mm-screens-grid">
-            {screenshots.map((screen) => (
-              <ScreenshotPlaceholder
-                key={screen.number}
-                {...screen}
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* TECHNOLOGY */}
-
-        <section className="mm-section mm-stack-section">
-          <span className="mm-section-label">
-            08 / BUILDING THE PRODUCT
-          </span>
-
-          <h2>THE TECHNOLOGY BEHIND THE EXPERIENCE.</h2>
-
-          <div className="mm-stack-grid">
-            <div>
-              <span>APPLICATION</span>
-              <strong>FLUTTER</strong>
             </div>
 
-            <div>
-              <span>AI INTEGRATION</span>
-              <strong>OPENROUTER API</strong>
+            <div className="mmv-showcase-group">
+              <div className="mmv-showcase-heading"><span>03–04 / CORE-FLOW SHOWCASE</span><strong>Ingredient input → Ranked discovery</strong></div>
+              <div className="mmv-showcase-grid mmv-showcase-two">
+                <ScreenCard number="03" eyebrow="ADD INGREDIENTS" title="Pantry Selection & Serving Size" description="Combines search, one-tap Quick Add tiles, the EN / हिंदी toggle and a compact Cooking for selector above Find recipes." src={screens.ingredients} alt="MasalaMind Add Ingredients screen" />
+                <ScreenCard number="04" eyebrow="SUGGESTED RECIPES" title="Cook Score & Live Servings" description="Displays matched dishes with Cook Score badges and keeps the serving-size control aligned beside Recipes for you." src={screens.recipes} alt="MasalaMind Suggested Recipes screen with Cook Score badges" />
+              </div>
             </div>
 
-            <div>
-              <span>AI MODEL</span>
-              <strong>GOOGLE GEMINI</strong>
+            <div className="mmv-showcase-feature">
+              <ScreenCard number="05" eyebrow="RECIPE DETAILS" title="Transparent readiness before you turn on the stove" description="Food photography, Cook Score, a compact metadata strip, scaled ingredient rows and a clear availability split support the decision before cooking." src={screens.details} alt="MasalaMind Recipe Details screen showing Paneer Bhurji, Cook Score 88 percent and ingredient availability" className="mmv-screen-featured" />
+              <div className="mmv-showcase-notes">
+                <h3>Decision &amp; prep screen</h3>
+                <p>Every detail needed to commit to a dish sits together in one scannable view.</p>
+                <ul>
+                  <li><strong>Four-part metadata:</strong> Total Time, Difficulty, Servings and Meal Type.</li>
+                  <li><strong>Clear availability split:</strong> Available at home versus Missing ingredients, with scaled quantities.</li>
+                  <li><strong>Single primary CTA:</strong> Start cooking leads into the numbered instructions.</li>
+                </ul>
+                <div className="mmv-screen-stat"><strong>88%</strong><span>DISPLAYED COOK SCORE<br />PANEER BHURJI · 3 OF 8 ON HAND</span></div>
+              </div>
             </div>
 
-            <div>
-              <span>DATA</span>
-              <strong>GOOGLE SHEETS</strong>
+            <div className="mmv-showcase-feature mmv-showcase-hindi">
+              <div className="mmv-showcase-notes">
+                <div className="mmv-showcase-heading mmv-showcase-heading-stack"><span>06 / DEDICATED ACCESSIBILITY SHOWCASE</span><strong>Bilingual kitchen parity</strong></div>
+                <h3>Natural Hindi cooking guidance without redesigning the flow</h3>
+                <p>Switching to हिंदी in the top navigation translates the recipe title, Cook Score badge, ingredient headings and numbered instructions into conversational Hindi while retaining the same visual hierarchy.</p>
+                <ul>
+                  <li><strong>Devanagari readability:</strong> Balanced line height and weight for scanning numbered steps mid-cook.</li>
+                  <li><strong>Structural parity:</strong> The same layout, hero proportions and fixed bottom CTA across both languages.</li>
+                </ul>
+              </div>
+              <ScreenCard number="06" eyebrow="HINDI INTERFACE" title="Bilingual parity" description="The same guided cooking experience in Hindi." src={screens.hindi} alt="MasalaMind Hindi recipe interface with Devanagari cooking instructions" className="mmv-screen-featured" />
             </div>
           </div>
         </section>
 
-        {/* LEARNING */}
+        {/* 09 — TECHNOLOGY, LEARNINGS & ROADMAP */}
+        <section className="mmv-section mmv-section-yellow" id="stack-and-learnings">
+          <div className="mmv-container mmv-section-stack">
+            <div className="mmv-section-heading-block">
+              <SectionLabel>09 / TECHNOLOGY STACK &amp; LEARNINGS</SectionLabel>
+              <h2>Built with a grounded stack, clear takeaways, and room to grow.</h2>
+            </div>
 
-        <section className="mm-section mm-learning-section">
-          <span className="mm-section-label">
-            09 / WHAT I LEARNED
-          </span>
+            <div className="mmv-stack-learning-grid">
+              <article className="mmv-stack-card">
+                <div className="mmv-card-heading"><strong>APPLICATION TECHNOLOGY STACK</strong></div>
+                <dl>
+                  <div><dt>Mobile Application</dt><dd>Flutter &amp; Dart</dd></div>
+                  <div><dt>AI Generation &amp; Model</dt><dd>OpenRouter API &amp; Google Gemma</dd></div>
+                  <div><dt>Application Data Source</dt><dd>Google Sheets</dd></div>
+                  <div><dt>Portfolio Case Study</dt><dd>React, Vite &amp; HARSHIT.X design system</dd></div>
+                </dl>
+              </article>
 
-          <h2>
-            SOME OF THE MOST USEFUL PRODUCT IDEAS COME FROM
-            VERY SMALL PROBLEMS IN EVERYDAY LIFE.
-          </h2>
+              <article className="mmv-learning-card">
+                <div className="mmv-card-heading"><strong>KEY LEARNINGS</strong></div>
+                <ol>
+                  {learnings.map((learning, index) => (
+                    <li key={learning.title}><span>{String(index + 1).padStart(2, '0')}</span><p><strong>{learning.title}</strong> {learning.description}</p></li>
+                  ))}
+                </ol>
+              </article>
+            </div>
 
-          <p>
-            MasalaMind started with a personal frustration:
-            deciding what to cook using what was already available.
-            It taught me to pay attention to recurring everyday
-            problems and explore how technology can make those
-            decisions easier.
-          </p>
-
-          <div className="mm-final-loop">
-            <span>WHAT I HAVE</span>
-            <span>→</span>
-            <span>WHAT I CAN MAKE</span>
-            <span>→</span>
-            <span>WHAT I CHOOSE</span>
+            <div className="mmv-roadmap-card">
+              <div className="mmv-roadmap-heading">
+                <div><span>LIMITATIONS &amp; FUTURE ROADMAP</span><h3>Future possibilities—not currently implemented</h3></div>
+                <span className="mmv-roadmap-tag">CONCEPT HORIZON</span>
+              </div>
+              <p className="mmv-roadmap-intro">The current MasalaMind concept focuses on ingredient-first discovery, serving-size scaling, Cook Score matching and bilingual guidance. These capabilities represent potential next explorations rather than live features today.</p>
+              <div className="mmv-roadmap-grid">
+                {roadmap.map((item) => (
+                  <article key={item.title}><span>PLANNED CONCEPT</span><h4>{item.title}</h4><p>{item.description}</p></article>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
-
       </article>
     </CaseStudyLayout>
   )
 }
 
 export default MasalaMind
- 

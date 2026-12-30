@@ -97,8 +97,9 @@ function Contact() {
 </h2>
 
           <p>
-            Have an idea, a product challenge, or something interesting
-            you'd like to work on? Let's talk.
+            Whether it starts with a product idea, a creative challenge or a
+            marketing problem, I am always open to thoughtful collaborations
+            and interesting conversations.
           </p>
 
           <a

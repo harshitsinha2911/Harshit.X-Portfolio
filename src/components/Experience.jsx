@@ -1,4 +1,3 @@
-
 import SectionLabel from './SectionLabel'
 
 function Experience() {
@@ -21,12 +20,48 @@ function Experience() {
       </h2>
 
       <div className="experience-grid">
-
-        {/* ASE CLUB */}
-
+        {/* CAMVIAA PRODUCT MARKETING INTERNSHIP */}
         <article className="experience-card">
           <div className="experience-card-top">
-            <span>2025 — 2026 // COLLEGE CLUB LEADERSHIP</span>
+            <span>OCT 12, 2026 TO PRESENT</span>
+            <span className="experience-status status-purple">
+              CURRENT ROLE
+            </span>
+          </div>
+
+          <div className="experience-role-label">
+            PRODUCT MARKETING INTERNSHIP
+          </div>
+
+          <h3>PRODUCT MARKETING INTERN</h3>
+
+          <p className="experience-organisation">
+            HUMPPL / CAMVIAA
+          </p>
+
+          <p className="experience-description">
+            Contributing to Camviaa's product experience and marketing
+            execution, with a focus on clearer communication and institutional
+            outreach.
+          </p>
+
+          <ul className="experience-points">
+            <li>Identified non-functional CTAs and congested UI patterns, then documented observations that contributed to product improvements.</li>
+            <li>Independently developed product brochures and marketing collateral.</li>
+            <li>Created the LinkedIn content calendar and developed the LinkedIn strategy.</li>
+            <li>Segmented institutional audiences, defined target personas and personally planned and carried out outreach through email, calls and other channels.</li>
+            <li>Collaborated with the founder on Google Ads planning, creating ad creatives and supporting copy.</li>
+          </ul>
+
+          <div className="experience-card-footer">
+            PRODUCT MARKETING / INSTITUTIONAL OUTREACH
+          </div>
+        </article>
+
+        {/* ASE CLUB LEADERSHIP */}
+        <article className="experience-card">
+          <div className="experience-card-top">
+            <span>APR 2025 TO MAR 2026 // COLLEGE CLUB LEADERSHIP</span>
             <span className="experience-status status-purple">
               LEADERSHIP
             </span>
@@ -36,22 +71,25 @@ function Experience() {
             PRESIDENTIAL TENURE
           </div>
 
-          <h3>ASE CLUB — PRESIDENT</h3>
+          <h3>ASE CLUB / PRESIDENT</h3>
 
           <p className="experience-organisation">
             NITTE MEENAKSHI INSTITUTE OF TECHNOLOGY, BANGALORE
           </p>
 
           <p className="experience-description">
-            Led a nationwide hackathon, organised workshops, code contests
-            and collaborated with industry and public-sector partners
-            through student-led initiatives.
+            Led the club's student initiatives across technical, design,
+            documentation, marketing and public relations teams. Coordinated
+            events, external stakeholders and student participation.
           </p>
 
           <ul className="experience-points">
-            <li>Led the I-Solve nationwide hackathon initiative.</li>
-            <li>Organised technical workshops and Code-Con contests.</li>
-            <li>Collaborated with Bangalore Traffic Police.</li>
+            <li>Coordinated five functional domains, with teams of approximately three to four members in each area.</li>
+            <li>Planned and delivered I-Solve, a national-level hackathon initiative in collaboration with Bangalore Traffic Police.</li>
+            <li>Worked across event strategy, technical development, partner communication and on-ground execution for I-Solve.</li>
+            <li>Organised CodeCon coding contests and technical talks featuring industry professionals.</li>
+            <li>Coordinated speaker communication, schedules, campus logistics and event-day support.</li>
+            <li>Organised AI, problem-solving and soft-skills workshops for club members.</li>
           </ul>
 
           <div className="experience-card-footer">
@@ -59,61 +97,43 @@ function Experience() {
           </div>
         </article>
 
-        {/* CYBERSECURITY INTERNSHIP */}
-
+        {/* CYBERSECURITY CENTRE INTERNSHIP */}
         <article className="experience-card">
           <div className="experience-card-top">
-            <span>2024 // INTERNSHIP PROJECT</span>
+            <span>JAN TO MAR 2026 // INTERNSHIP</span>
             <span className="experience-status status-green">
               INTERNSHIP
             </span>
           </div>
 
           <div className="experience-role-label">
-            DOMAIN INTERNSHIP
+            APPLIED MACHINE LEARNING
           </div>
 
-          <h3>CENTER OF CYBERSECURITY</h3>
+          <h3>CENTRE OF CYBERSECURITY</h3>
 
           <p className="experience-organisation">
             NITTE MEENAKSHI INSTITUTE OF TECHNOLOGY, BANGALORE
           </p>
 
           <p className="experience-description">
-            Developed a deep-learning-based pneumonia detection system
-            using chest X-ray images as part of my internship project.
+            Completed an applied machine learning and computer vision
+            internship, working through image-data preparation, model
+            experimentation and comparative evaluation.
           </p>
 
           <ul className="experience-points">
-            <li>Built and trained a CNN model for pneumonia classification.</li>
-            <li>Applied image preprocessing and model evaluation.</li>
-            <li>Evaluated performance using accuracy, precision, recall and AUC.</li>
+            <li>Worked with a labelled image dataset and prepared data for a binary image-classification workflow.</li>
+            <li>Applied image preprocessing steps including resizing, normalisation and augmentation.</li>
+            <li>Trained and compared a baseline CNN with transfer-learning and hybrid feature-fusion approaches.</li>
+            <li>Reviewed model performance using accuracy, precision, recall, AUC and loss.</li>
+            <li>Compared model outputs and documented observations from the experimentation and evaluation process.</li>
           </ul>
 
-          <div className="experience-metrics">
-            <div>
-              <strong>96.47%</strong>
-              <span>ACCURACY</span>
-            </div>
-            <div>
-              <strong>98.81%</strong>
-              <span>PRECISION</span>
-            </div>
-            <div>
-              <strong>96.40%</strong>
-              <span>RECALL</span>
-            </div>
-            <div>
-              <strong>99.56%</strong>
-              <span>AUC</span>
-            </div>
-          </div>
-
           <div className="experience-card-footer">
-            INTERNSHIP / MACHINE LEARNING
+            INTERNSHIP / APPLIED MACHINE LEARNING
           </div>
         </article>
-
       </div>
     </section>
   )

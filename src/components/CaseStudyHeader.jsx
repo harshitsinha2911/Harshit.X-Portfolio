@@ -8,7 +8,7 @@ function CaseStudyHeader({ number, projectName }) {
       </a>
 
       <div className="case-study-meta">
-        CASE STUDY // {number} — {projectName}
+        CASE STUDY // {number} / {projectName}
       </div>
 
       <a href="/#work" className="case-study-back">

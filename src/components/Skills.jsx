@@ -1,4 +1,3 @@
-
 import SectionLabel from './SectionLabel'
 
 const skillGroups = [
@@ -6,147 +5,70 @@ const skillGroups = [
     number: '01',
     title: 'TECHNOLOGY',
     visual: 'technology',
-    description: 'Building and developing digital products.',
+    description: 'Understanding software foundations and how digital products are built.',
+    image: '/Images/skills/01-technology.webp',
+    imageAlt: 'Editorial workspace photograph representing software development and technology',
+    imageLabel: 'TECHNOLOGY / DEVELOPMENT WORKSPACE',
     skills: [
-      'Python',
-      'C',
-      'Java',
-      'SQL',
-      'React',
-      'Node.js',
-      'Git',
-      'Jupyter Notebook',
-      'Excel',
+      'Python', 'C', 'SQL', 'JavaScript', 'TypeScript', 'React',
+      'HTML / CSS', 'Git', 'GitHub', 'SQL Server', 'Jupyter Notebook',
     ],
+    applications: ['Montra / React + TypeScript', 'Portfolio / React + Vite', 'Social Media DB / SQL Server'],
   },
   {
     number: '02',
     title: 'AI / DATA',
     visual: 'data',
-    description: 'Working with data, machine learning and computer vision.',
+    description: 'Exploring data, machine learning and applied AI concepts.',
+    image: '/Images/skills/02-ai-data.webp',
+    imageAlt: 'Editorial workspace photograph representing AI, data analysis and machine learning',
+    imageLabel: 'AI / DATA / MODEL EXPLORATION',
     skills: [
-      'TensorFlow',
-      'OpenCV',
-      'Scikit-learn',
-      'Pandas',
-      'NumPy',
-      'Computer Vision',
-      'Machine Learning',
+      'TensorFlow', 'Keras', 'OpenCV', 'Scikit-learn', 'Pandas', 'NumPy',
+      'Power BI', 'Excel', 'Computer Vision', 'Machine Learning', 'CNN',
+      'Data Preprocessing', 'Feature Engineering', 'Model Evaluation',
     ],
+    applications: ['MasalaMind / AI-assisted recipe discovery', 'Applied ML / image classification experiments', 'Montra / financial insights'],
   },
   {
     number: '03',
-    title: 'DESIGN',
+    title: 'DESIGN & CREATIVE',
     visual: 'design',
-    description: 'Designing interfaces and visual experiences.',
+    description: 'Creating interfaces, visual assets and digital experiences.',
+    image: '/Images/skills/03-design-creative.webp',
+    imageAlt: 'Editorial workspace photograph representing interface design and creative exploration',
+    imageLabel: 'DESIGN / INTERFACE EXPLORATION',
     skills: [
-      'Figma',
-      'Photoshop',
-      'Illustrator',
-      'Canva',
-      'UI/UX',
-      'Prototyping',
-      'Visual Design',
+      'Figma', 'Photoshop', 'Illustrator', 'Canva', 'UI/UX', 'Prototyping',
+      'Wireframing', 'Design Systems', 'Graphic Design', 'Blender', '3D Design',
+      'Video Editing', 'Motion Graphics', 'VFX',
     ],
+    applications: ['Montra / product interface', 'MasalaMind / mobile app flows', 'Hydra Club / campaign creatives'],
   },
   {
     number: '04',
-    title: 'GROWTH',
+    title: 'PRODUCT & MARKETING',
     visual: 'growth',
-    description: 'Understanding customers, markets and product positioning.',
+    description: 'Connecting product value with audience understanding, messaging and reach.',
+    image: '/Images/skills/04-product-marketing.webp',
+    imageAlt: 'Editorial workspace photograph representing product marketing and go-to-market planning',
+    imageLabel: 'PRODUCT MARKETING / GO-TO-MARKET',
     skills: [
-      'Market Research',
-      'Customer Segmentation',
-      'STP',
-      'Positioning',
-      'Competitor Analysis',
-      'GTM Fundamentals',
-      'Digital Marketing',
+      'Market Research', 'Audience Segmentation', 'Product Positioning',
+      'Competitor Analysis', 'Go-to-Market Planning', 'Content Strategy',
+      'LinkedIn Strategy', 'Institutional Outreach', 'Email Marketing',
+      'SEO / AEO / GEO', 'Performance Marketing', 'Campaign Creative',
+      'Product Messaging', 'Copywriting', 'Customer Journey Analysis',
     ],
+    applications: ['Camviaa / product marketing and outreach', 'Campus Bite / STP and positioning', 'Humppl / campaign planning'],
   },
 ]
 
-function SkillVisual({ type }) {
-  if (type === 'technology') {
-    return (
-      <div className="skill-visual skill-visual-tech" aria-hidden="true">
-        <div className="tech-terminal">
-          <div className="terminal-top">
-            <i />
-            <i />
-            <i />
-            <span>CODE / BUILD</span>
-          </div>
-
-          <div className="terminal-lines">
-            <span className="code-line line-purple" />
-            <span className="code-line line-long" />
-            <span className="code-line line-yellow" />
-            <span className="code-line line-medium" />
-            <span className="code-line line-green" />
-          </div>
-        </div>
-
-        <div className="tech-bracket">{'{ }'}</div>
-      </div>
-    )
-  }
-
-  if (type === 'data') {
-    return (
-      <div className="skill-visual skill-visual-data" aria-hidden="true">
-        <div className="data-connections">
-          <i className="connection connection-one" />
-          <i className="connection connection-two" />
-          <i className="connection connection-three" />
-          <i className="connection connection-four" />
-          <i className="connection connection-five" />
-        </div>
-
-        <i className="data-node node-one" />
-        <i className="data-node node-two" />
-        <i className="data-node node-three" />
-        <i className="data-node node-four" />
-        <i className="data-node node-five" />
-        <i className="data-node node-six" />
-        <i className="data-node node-center" />
-      </div>
-    )
-  }
-
-  if (type === 'design') {
-    return (
-      <div className="skill-visual skill-visual-design" aria-hidden="true">
-        <div className="type-specimen">
-          <span>Aa</span>
-          <small>TYPE / FORM</small>
-        </div>
-
-        <div className="design-swatches">
-          <i />
-          <i />
-          <i />
-          <i />
-        </div>
-
-        <div className="design-vector">
-          <span />
-          <span />
-          <span />
-        </div>
-      </div>
-    )
-  }
-
+function SkillVisual({ group }) {
   return (
-    <div className="skill-visual skill-visual-growth" aria-hidden="true">
-      <div className="growth-funnel">
-        <span>RESEARCH</span>
-        <span>SEGMENTATION</span>
-        <span>POSITIONING</span>
-        <span>GTM</span>
-      </div>
-      <div className="growth-arrow">↓</div>
+    <div className={`skill-visual skill-visual-real skill-visual-${group.visual}`}>
+      <img src={group.image} alt={group.imageAlt} loading="lazy" />
+      <span className="skill-visual-caption">{group.imageLabel}</span>
     </div>
   )
 }
@@ -156,7 +78,6 @@ function Skills() {
     <section id="skills" className="skills-section">
       <div className="skills-topline">
         <SectionLabel>06 / ARSENAL &amp; PROFICIENCIES</SectionLabel>
-
         <span className="skills-note">
           [ NO PERCENTAGE BARS. NO FAKE STAR RATINGS. JUST THE TOOLS I USE. ]
         </span>
@@ -165,7 +86,7 @@ function Skills() {
       <div className="skills-heading">
         <h2>SKILLS<span>.</span></h2>
         <p>
-          A mix of technical skills, visual thinking and product understanding.
+          A multidisciplinary toolkit shaped through projects, creative work and professional experience.
         </p>
       </div>
 
@@ -180,7 +101,7 @@ function Skills() {
               <span className="skill-card-symbol">↗</span>
             </div>
 
-            <SkillVisual type={group.visual} />
+            <SkillVisual group={group} />
 
             <h3>{group.title}</h3>
             <p className="skill-card-description">{group.description}</p>
@@ -188,6 +109,15 @@ function Skills() {
             <div className="skill-chip-list">
               {group.skills.map((skill) => (
                 <span key={skill}>{skill}</span>
+              ))}
+            </div>
+
+            <div className="skill-applications">
+              <span className="skill-applications-label">APPLIED IN</span>
+              {group.applications.map((application) => (
+                <span className="skill-application-item" key={application}>
+                  {application}
+                </span>
               ))}
             </div>
 
@@ -199,12 +129,12 @@ function Skills() {
       </div>
 
       <div className="skills-bottom-line">
-        I BUILD ACROSS TECHNOLOGY, AI, DESIGN &amp; GROWTH.
+        TECHNOLOGY IS MY FOUNDATION. CREATIVITY IS MY APPROACH. PRODUCT THINKING CONNECTS THE TWO.
       </div>
 
       <p className="skills-conclusion">
-        Combining technical skills with visual thinking and an understanding
-        of how products are built and chosen.
+        A growing toolkit across software, visual communication, product thinking
+        and audience-focused marketing.
       </p>
     </section>
   )

@@ -38,7 +38,7 @@ const productFlow = [
   {
     number: '01',
     title: 'What I Have',
-    description: 'Select available ingredients via search or Quick Add, and set how many people you are cooking for.',
+    description: 'Select available ingredients via search or Quick Add and set how many people you are cooking for.',
     note: 'INPUT & SERVINGS',
   },
   {
@@ -211,7 +211,7 @@ function MasalaMind() {
 
             <div className="mmv-hero-visual">
               <div className="mmv-figure-heading">
-                <span>FIG. 01 — CORE PRODUCT FLOW</span>
+                <span>FIG. 01 / CORE PRODUCT FLOW</span>
                 <span>MOBILE UI</span>
               </div>
               <div className="mmv-hero-stage">
@@ -230,7 +230,7 @@ function MasalaMind() {
           </div>
         </section>
 
-        {/* 02 — PROBLEM DISCOVERY */}
+        {/* 02: PROBLEM DISCOVERY */}
         <section className="mmv-section mmv-section-base" id="overview">
           <div className="mmv-container mmv-section-stack">
             <div className="mmv-problem-intro">
@@ -247,7 +247,7 @@ function MasalaMind() {
 
               <figure className="mmv-context-figure">
                 <div className="mmv-figure-heading">
-                  <span>FIG. 02 — EVERYDAY CONTEXT</span>
+                  <span>FIG. 02 / EVERYDAY CONTEXT</span>
                   <span>KITCHEN REALITY</span>
                 </div>
                 <div className="mmv-pantry-board" aria-label="Example ingredients already available in a home kitchen">
@@ -296,12 +296,12 @@ function MasalaMind() {
           </div>
         </section>
 
-        {/* 03 — WHO IS IT FOR */}
+        {/* 03: WHO IS IT FOR */}
         <section className="mmv-section mmv-section-pink" id="audience">
           <div className="mmv-container mmv-section-stack">
             <div className="mmv-section-heading-block">
               <SectionLabel>03 / WHO IS IT FOR?</SectionLabel>
-              <h2>Designed for cooks who already know the basics—but are tired of their own rotation.</h2>
+              <h2>Designed for cooks who already know the basics, but are tired of their own rotation.</h2>
             </div>
 
             <div className="mmv-audience-grid">
@@ -323,7 +323,7 @@ function MasalaMind() {
               <article className="mmv-positioning-card">
                 <SectionLabel tone="purple">AUDIENCE POSITIONING</SectionLabel>
                 <h3>Not built exclusively for first-time cooks</h3>
-                <p>While beginners can still follow the step-by-step instructions, MasalaMind is anchored around people who already manage their own kitchen and groceries. They do not need another culinary textbook—they need a fast way to see fresh possibilities in the ingredients they already bought.</p>
+                <p>While beginners can still follow the step-by-step instructions, MasalaMind is anchored around people who already manage their own kitchen and groceries. They do not need another culinary textbook. They need a fast way to see fresh possibilities in the ingredients they already bought.</p>
                 <div className="mmv-positioning-footer">
                   <strong>Use what is on hand first</strong>
                 </div>
@@ -332,7 +332,7 @@ function MasalaMind() {
           </div>
         </section>
 
-        {/* 04 — PRODUCT IDEA */}
+        {/* 04: PRODUCT IDEA */}
         <section className="mmv-section mmv-section-base" id="product-idea">
           <div className="mmv-container mmv-section-stack">
             <div className="mmv-section-heading-block">
@@ -354,7 +354,7 @@ function MasalaMind() {
           </div>
         </section>
 
-        {/* 05 — PRODUCT EXPERIENCE */}
+        {/* 05: PRODUCT EXPERIENCE */}
         <section className="mmv-section mmv-section-pink" id="product-experience">
           <div className="mmv-container mmv-section-stack">
             <div className="mmv-section-heading-row">
@@ -396,12 +396,12 @@ function MasalaMind() {
           </div>
         </section>
 
-        {/* 06 — STATIC VS AI */}
+        {/* 06: STATIC VS AI */}
         <section className="mmv-section mmv-section-base" id="ai-vs-static">
           <div className="mmv-container mmv-section-stack">
             <div className="mmv-section-heading-block">
               <SectionLabel>06 / STATIC DATABASE VS. GENERATIVE AI</SectionLabel>
-              <h2>Why a static recipe catalogue wasn't enough—and where AI stops.</h2>
+              <h2>Why a static recipe catalogue wasn't enough and where AI should stop.</h2>
             </div>
 
             <div className="mmv-principle-banner">
@@ -426,7 +426,7 @@ function MasalaMind() {
           </div>
         </section>
 
-        {/* 07 — IMPLEMENTATION DECISIONS */}
+        {/* 07: IMPLEMENTATION DECISIONS */}
         <section className="mmv-section mmv-section-pink" id="implementation-decisions">
           <div className="mmv-container mmv-section-stack">
             <div className="mmv-section-heading-block">
@@ -439,7 +439,7 @@ function MasalaMind() {
               <article className="mmv-decision-card">
                 <div className="mmv-decision-card-heading"><span>PROPOSED COOK SCORE LOGIC</span></div>
                 <h3>Ingredient-based feasibility, separate from recipe quality</h3>
-                <p>The hybrid Cook Score is a proposed product logic—awaiting full validation—designed to communicate ingredient-based recipe feasibility rather than taste, nutrition or overall recipe quality.</p>
+                <p>The hybrid Cook Score is a proposed product logic that is awaiting full validation, designed to communicate ingredient-based recipe feasibility rather than taste, nutrition or overall recipe quality.</p>
                 <ul className="mmv-decision-points">
                   <li>Essential ingredients carry greater weight than supporting pantry staples.</li>
                   <li>Optional additions do not reduce the proposed score.</li>
@@ -458,7 +458,7 @@ function MasalaMind() {
           </div>
         </section>
 
-        {/* 08 — PRODUCT INTERFACE */}
+        {/* 08: PRODUCT INTERFACE */}
         <section className="mmv-section mmv-section-base" id="product-interface">
           <div className="mmv-container mmv-section-stack">
             <div className="mmv-section-heading-block">
@@ -511,12 +511,12 @@ function MasalaMind() {
           </div>
         </section>
 
-        {/* 09 — TECHNOLOGY, LEARNINGS & ROADMAP */}
+        {/* 09: TECHNOLOGY, LEARNINGS & ROADMAP */}
         <section className="mmv-section mmv-section-yellow" id="stack-and-learnings">
           <div className="mmv-container mmv-section-stack">
             <div className="mmv-section-heading-block">
               <SectionLabel>09 / TECHNOLOGY STACK &amp; LEARNINGS</SectionLabel>
-              <h2>Built with a grounded stack, clear takeaways, and room to grow.</h2>
+              <h2>Built with a grounded stack, clear takeaways and room to grow.</h2>
             </div>
 
             <div className="mmv-stack-learning-grid">
@@ -542,7 +542,7 @@ function MasalaMind() {
 
             <div className="mmv-roadmap-card">
               <div className="mmv-roadmap-heading">
-                <div><span>LIMITATIONS &amp; FUTURE ROADMAP</span><h3>Future possibilities—not currently implemented</h3></div>
+                <div><span>LIMITATIONS &amp; FUTURE ROADMAP</span><h3>Future possibilities (not currently implemented)</h3></div>
                 <span className="mmv-roadmap-tag">CONCEPT HORIZON</span>
               </div>
               <p className="mmv-roadmap-intro">The current MasalaMind concept focuses on ingredient-first discovery, serving-size scaling, Cook Score matching and bilingual guidance. These capabilities represent potential next explorations rather than live features today.</p>

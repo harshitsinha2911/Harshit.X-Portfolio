@@ -1,34 +1,46 @@
-
 import SectionLabel from './SectionLabel'
 
 const designProjects = [
   {
     number: '01',
-    title: 'DESIGN SYSTEMS & MOBILE UX',
+    title: 'UI/UX CONCEPT EXPLORATIONS',
     description:
-      'Reusable interface components, typography, spacing and mobile interaction patterns.',
-    visual: 'systems',
+      'Independent interface explorations, including a LinkedIn dashboard redesign and landing-page concepts for Apple Vision Pro and PlayStation DualSense.',
+    visual: 'image',
+    image: '/Images/design-work/linkedin-dashboard-redesign.webp',
+    imageAlt: 'LinkedIn dashboard redesign UI/UX concept presentation',
+    imageFit: 'contain',
+    meta: 'UI/UX CONCEPTS / DASHBOARD DESIGN',
   },
   {
     number: '02',
-    title: 'CAMPUS HACKATHON VISUAL IDENTITY',
+    title: 'PRODUCT INTERFACE DESIGN',
     description:
-      'Event branding, presentation graphics, badges and promotional collateral.',
-    visual: 'hackathon',
+      'Interface work across Montra and MasalaMind, exploring user flows, information hierarchy and everyday product interactions.',
+    image: '/Images/design-work/product-interface-design.webp',
+    imageAlt: 'Editorial workspace with personal finance and recipe app interface explorations',
+    imageFit: 'cover',
+    meta: 'DIGITAL PRODUCTS / INTERFACE DESIGN',
   },
   {
     number: '03',
-    title: 'DIGITAL MARKETING & SOCIAL ASSETS',
+    title: 'FREELANCE GRAPHIC DESIGN',
     description:
-      'Social posts, campaign graphics and visual content for digital platforms.',
-    visual: 'social',
+      'Promotional posters, social content and campaign banners created for Hydra Club & Kitchen.',
+    image: '/Images/design-work/freelance-graphic-design.webp',
+    imageAlt: 'Hospitality branding and promotional graphic design materials arranged on a studio desk',
+    imageFit: 'cover',
+    meta: 'CLIENT WORK / HOSPITALITY',
   },
   {
     number: '04',
-    title: 'WORDMARKS & VECTOR SYSTEMS',
+    title: 'EVENT & CAMPUS VISUALS',
     description:
-      'Typography, vector construction, wordmark exploration and visual identity studies.',
-    visual: 'typography',
+      'Visual communication for ASE Club initiatives, including I-Solve, workshops and student-led events.',
+    image: '/Images/design-work/event-campus-visuals.webp',
+    imageAlt: 'Purple and yellow campus event identity materials, poster, badge and stationery',
+    imageFit: 'cover',
+    meta: 'EVENTS / STUDENT INITIATIVES',
   },
 ]
 
@@ -37,8 +49,10 @@ const tools = [
   'PHOTOSHOP',
   'ILLUSTRATOR',
   'CANVA',
+  'BLENDER',
   'UI/UX',
-  'DESIGN SYSTEMS',
+  '3D & VFX',
+  'VIDEO EDITING',
 ]
 
 function DesignWork() {
@@ -48,8 +62,7 @@ function DesignWork() {
         <SectionLabel>03 / DESIGN WORK</SectionLabel>
 
         <p>
-          UI/UX · GRAPHIC DESIGN · BRANDING /
-          SOCIAL MEDIA · CREATIVE DIRECTION
+          UI/UX CONCEPTS · PRODUCT INTERFACES · GRAPHIC DESIGN · EVENT VISUALS
         </p>
       </div>
 
@@ -67,21 +80,31 @@ function DesignWork() {
         {designProjects.map((project) => (
           <article className="design-card" key={project.number}>
             <div className="design-card-meta">
-              PROJECT // {project.number}
+              <span>PROJECT // {project.number}</span>
+              <span>{project.meta}</span>
             </div>
 
-            <div
-              className={`design-art design-art-${project.visual}`}
-              aria-hidden="true"
-            >
-              <span className="design-art-shape shape-a" />
-              <span className="design-art-shape shape-b" />
-              <span className="design-art-shape shape-c" />
-              <span className="design-art-shape shape-d" />
-            </div>
+            {project.image ? (
+              <div
+                className={`design-art design-art-image ${
+                  project.imageFit === 'contain' ? 'design-art-contain' : 'design-art-cover'
+                }`}
+              >
+                <img src={project.image} alt={project.imageAlt} loading="lazy" />
+              </div>
+            ) : (
+              <div
+                className={`design-art design-art-${project.visual}`}
+                aria-hidden="true"
+              >
+                <span className="design-art-shape shape-a" />
+                <span className="design-art-shape shape-b" />
+                <span className="design-art-shape shape-c" />
+                <span className="design-art-shape shape-d" />
+              </div>
+            )}
 
             <h3>{project.title}</h3>
-
             <p>{project.description}</p>
           </article>
         ))}
@@ -91,7 +114,7 @@ function DesignWork() {
         <a
           href="https://www.behance.net/harshitsinha16"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           VIEW DESIGN WORK ↗
         </a>

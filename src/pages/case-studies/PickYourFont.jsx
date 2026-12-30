@@ -138,7 +138,7 @@ export default function PickYourFont() {
         <h2>STILL EXPLORING. STILL BUILDING.</h2>
         <p>
           The project is currently in progress. Model performance, recognition
-          accuracy, and the final user experience have not yet been established.
+          accuracy and the final user experience have not yet been established.
         </p>
         <p>
           The next challenge is to evaluate the approach with a structured

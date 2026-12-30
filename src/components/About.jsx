@@ -2,10 +2,10 @@
 import SectionLabel from './SectionLabel'
 
 const identityTags = [
-  '01 / CODE',
+  '01 / TECH',
   '02 / DESIGN',
-  '03 / RESEARCH',
-  '04 / BUSINESS',
+  '03 / PRODUCT',
+  '04 / MKTG',
 ]
 
 const profileDetails = [
@@ -17,10 +17,21 @@ const profileDetails = [
   {
     label: 'GRADUATION',
     value: '2026',
+    note: 'Engineering background',
   },
   {
     label: 'LOCATION',
     value: 'Bengaluru, Karnataka, India',
+  },
+  {
+    label: 'CURRENT ROLE',
+    value: 'Product Marketing Intern',
+    note: 'Humppl / Camviaa',
+  },
+  {
+    label: 'JOINED',
+    value: '12 October 2026',
+    note: 'Current professional experience',
   },
   {
     label: 'LEADERSHIP',
@@ -28,9 +39,14 @@ const profileDetails = [
     note: 'April 2025 – March 2026',
   },
   {
+    label: 'WORKING ACROSS',
+    value: 'Technology · Design · Product Marketing',
+    note: 'A multidisciplinary approach to digital products and communication',
+  },
+  {
     label: 'INTERESTS',
-    value:
-      'Product Building · Design · Cinematography · Films · Backpacking · Badminton',
+    value: 'Product building · Design · Cinematography · Films · Backpacking · Badminton',
+    note: 'Outside work and projects',
   },
 ]
 
@@ -45,24 +61,33 @@ function About() {
       <div className="about-layout">
         <div className="about-main">
           <h2 className="about-heading">
-  <span className="about-line-one">ENGINEER BY EDUCATION.</span>
-  <span className="about-line-two">DESIGNER BY PRACTICE.</span>
-  <span className="about-line-three">CURIOUS ABOUT GROWTH.</span>
-</h2>
+            <span className="about-line-one">BUILT ON TECHNOLOGY.</span>
+            <span className="about-line-two">SHAPED BY CREATIVITY.</span>
+            <span className="about-line-three">PRODUCT-MINDED.</span>
+          </h2>
 
           <div className="about-copy">
             <p className="about-intro">
-              I build things, break them, redesign them, and figure out why
-              people would care. Somewhere between code, design, and growth
-              is where I do my best work.
+              My background is in Information Science, but my interests have
+              grown well beyond writing code. I am drawn to how digital
+              products are built, how people experience them and how ideas
+              are communicated.
             </p>
 
             <p>
-              I build digital products, design experiences, and explore how
-              products grow. My work sits between technology, design, and user
-              understanding — from building software and ML projects to
-              designing interfaces and studying how products reach and retain
-              users.
+              That curiosity has taken me through software and data projects,
+              interface and visual design, creative communication and product
+              marketing. I have worked on product observations, marketing
+              collateral, content planning and institutional outreach while
+              continuing to explore how products can become clearer, more
+              useful and easier to discover.
+            </p>
+
+            <p>
+              I enjoy connecting these perspectives rather than staying within
+              one lane. Technology helps me understand what can be built,
+              design helps me shape how it feels and product marketing helps
+              me think about who it serves and why it matters.
             </p>
           </div>
 

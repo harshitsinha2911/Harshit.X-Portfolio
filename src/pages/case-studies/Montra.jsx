@@ -5,27 +5,37 @@ const screenshots = [
   {
     number: '01',
     title: 'HOME DASHBOARD',
-    detail: 'Monthly balance, Finance Score, AI Insight and recent transactions.',
+    detail: 'Get a quick view of monthly balance, income, expenses and the Finance Score.',
+    image: '/Images/montra/Home.jpeg',
+    alt: 'Montra home dashboard showing monthly balance, income, expenses and Finance Score',
   },
   {
     number: '02',
     title: 'ADD TRANSACTION',
-    detail: 'Record income or expenses with categories and notes.',
+    detail: 'Record an expense, choose a category, split a bill and add an optional note.',
+    image: '/Images/montra/Add expense.jpeg',
+    alt: 'Montra Add Transaction screen with expense entry, bill splitting and categories',
   },
   {
     number: '03',
     title: 'FINANCIAL INSIGHTS',
-    detail: 'Review income, expenses, savings rate and spending categories.',
+    detail: 'Review income, expenses, savings rate and spending patterns.',
+    image: '/Images/montra/Insights.jpeg',
+    alt: 'Montra Insights screen showing income, expenses, savings rate and spending analysis',
   },
   {
     number: '04',
     title: 'FINANCIAL GOALS',
-    detail: 'Track progress towards a personal savings goal.',
+    detail: 'Set a savings target and track contributions towards the amount.',
+    image: '/Images/montra/Goals.jpeg',
+    alt: 'Montra Goals screen showing a savings target and progress',
   },
   {
     number: '05',
-    title: 'PROFILE & EXPORT',
-    detail: 'Account settings and CSV expense export.',
+    title: 'PROFILE & SETTINGS',
+    detail: 'View account details, income settings and notification preferences.',
+    image: '/Images/montra/Profile.jpeg',
+    alt: 'Montra Profile screen showing account details, income settings and notifications',
   },
 ]
 
@@ -69,7 +79,7 @@ const features = [
   {
     number: '04',
     title: 'RECURRING ENTRIES',
-    detail: 'Save repeating expenses, such as milk, and log them with one click.',
+    detail: 'Save repeating expenses such as milk so you can log them with one click.',
     color: 'green',
   },
   {
@@ -88,27 +98,16 @@ const features = [
 
 ]
 
-function MontraScreenshotPlaceholder({ number, title, detail }) {
+function MontraScreenshot({ number, title, detail, image, alt }) {
   return (
     <figure className="montra-screen-card">
       <div className="montra-screen-label">
         <span>SCREEN // {number}</span>
-        <span>IMAGE SLOT</span>
+        <span>MONTRA APP</span>
       </div>
 
       <div className="montra-phone-placeholder">
-        <div className="montra-phone-status">
-          <span>9:41</span>
-          <span>● ● ●</span>
-        </div>
-
-        <div className="montra-phone-screen">
-          <span>{number}</span>
-          <strong>APP SCREENSHOT</strong>
-          <small>ACTUAL MONTRA UI TO BE ADDED</small>
-        </div>
-
-        <div className="montra-phone-home" />
+        <img src={image} alt={alt} loading="lazy" />
       </div>
 
       <figcaption>
@@ -125,8 +124,8 @@ function Montra() {
       number="02"
       projectName="MONTRA"
       category="PERSONAL FINANCE × PRODUCT DESIGN"
-      nextProjectName="PNEUMONIA DETECTION"
-      nextProjectHref="/work/pneumonia-detection"
+      nextProjectName="CAMVIAA"
+      nextProjectHref="/work/camviaa"
     >
       <article className="montra-case-study">
 
@@ -158,13 +157,14 @@ function Montra() {
           </div>
 
           <div className="montra-hero-visual">
-            <span>PRODUCT VISUAL / IMAGE SLOT</span>
+            <span>PRODUCT SCREEN // HOME DASHBOARD</span>
 
-            <div className="montra-hero-placeholder">
-              <strong>MONTRA</strong>
-              <span>PERSONAL FINANCE</span>
-              <small>ACTUAL PRODUCT IMAGE TO BE ADDED</small>
-            </div>
+            <img
+              className="montra-hero-screen"
+              src="/Images/montra/Home.jpeg"
+              alt="Montra home dashboard showing monthly balance, Finance Score, AI Insight and quick actions"
+              fetchPriority="high"
+            />
 
             <span className="montra-hero-sticker">
               KNOW WHERE IT GOES ↗
@@ -344,7 +344,7 @@ function Montra() {
           </div>
         </section>
 
-        {/* SMS TRACKING — IMPLEMENTATION BOUNDARY */}
+        {/* SMS TRACKING / IMPLEMENTATION BOUNDARY */}
 
         <section className="montra-section montra-sms-section">
           <span className="montra-section-label">
@@ -451,14 +451,13 @@ function Montra() {
           <h2>THE EXPERIENCE, SCREEN BY SCREEN.</h2>
 
           <p className="montra-section-intro">
-            Actual Montra screenshots will be integrated during
-            the asset-integration phase. These frames establish
-            the intended visual layout only.
+            A closer look at the screens that support everyday
+            money management in Montra.
           </p>
 
           <div className="montra-screens-grid">
             {screenshots.map((screen) => (
-              <MontraScreenshotPlaceholder
+              <MontraScreenshot
                 key={screen.number}
                 {...screen}
               />

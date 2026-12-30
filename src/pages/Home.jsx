@@ -16,6 +16,8 @@ const projects = [
     badge: 'FEATURED PROJECT',
     badgeClass: 'badge-featured',
     visual: 'masala',
+    brandImage: '/Images/project-logos/masalamind-full-logo.webp',
+    brandImageAlt: 'MasalaMind white script wordmark on its orange brand background',
     category: 'AI × PRODUCT DESIGN',
     description:
       'An Indian kitchen assistant that helps people discover different recipes using ingredients they already have.',
@@ -29,38 +31,29 @@ const projects = [
     badge: 'PRODUCT DESIGN',
     badgeClass: 'badge-design',
     visual: 'montra',
+    brandImage: '/Images/project-logos/montra-full-logo.webp',
+    brandImageAlt: 'Montra full logo with the M symbol, wordmark and Track Plan Save tagline',
     category: 'PERSONAL FINANCE × PRODUCT DESIGN',
     description:
       'A personal finance application designed to help users track expenses, understand spending and manage money.',
-    tags: ['REACT', 'PYTHON', 'SQL'],
+    tags: ['REACT', 'TYPESCRIPT', 'SUPABASE', 'GEMINI', 'LOVABLE'],
     cta: 'VIEW CASE STUDY ↗',
     href: '/work/montra',
   },
   {
     number: '03',
-    title: 'PNEUMONIA DETECTION',
-    badge: 'MACHINE LEARNING',
-    badgeClass: 'badge-ml',
-    visual: 'pneumonia',
-    category: 'MACHINE LEARNING × COMPUTER VISION',
+    title: 'CAMVIAA',
+    badge: 'PRODUCT MARKETING',
+    badgeClass: 'badge-marketing',
+    visual: 'camviaa',
+    brandImage: '/Images/project-logos/camviaa-full-logo.webp',
+    brandImageAlt: 'Camviaa complete logo with Assess Guide Advance descriptor and by Humppl endorsement',
+    category: 'PRODUCT MARKETING × GROWTH',
     description:
-      'A deep-learning project exploring pneumonia classification using chest X-ray images.',
-    tags: ['PYTHON', 'CNN', 'COMPUTER VISION'],
+      'Product observations, marketing collateral, LinkedIn strategy and institutional outreach for a campus-readiness product.',
+    tags: ['PRODUCT MARKETING', 'LINKEDIN', 'OUTREACH', 'AD CREATIVE'],
     cta: 'VIEW CASE STUDY ↗',
-    href: '/work/pneumonia-detection',
-  },
-  {
-    number: '04',
-    title: 'PICK YOUR FONT',
-    badge: 'IN PROGRESS',
-    badgeClass: 'badge-progress',
-    visual: 'font',
-    category: 'TYPOGRAPHY × COMPUTER VISION',
-    description:
-      'An ongoing exploration into identifying likely typefaces from visual references using computer vision.',
-    tags: ['PYTHON', 'OPENCV', 'MACHINE LEARNING'],
-    cta: 'VIEW PROJECT ↗',
-    href: '/work/pick-your-font',
+    href: '/work/camviaa',
   },
 ]
 
@@ -74,13 +67,13 @@ function Home() {
           <div className="hero-topline">
             <SectionLabel>01 / INTRO</SectionLabel>
             <span className="hero-status">
-              OPEN FOR PRODUCT &amp; TECH ROLES
+              OPEN TO PRODUCT, DESIGN &amp; MARKETING OPPORTUNITIES
             </span>
           </div>
 
           <div className="hero-grid">
             <div className="hero-copy">
-              <p className="hero-kicker">TECH × DESIGN × GROWTH</p>
+              <p className="hero-kicker">TECHNOLOGY · DESIGN · PRODUCT MARKETING</p>
 
               <h1>
                 HEY, I’M
@@ -89,13 +82,14 @@ function Home() {
               </h1>
 
               <div className="hero-description">
-                I build digital products, design experiences, and explore how
-                products grow.
+                A technical foundation. A creative perspective. A product-minded
+                approach.
               </div>
 
               <p className="hero-supporting">
-                I build things, redesign them, and try to understand why
-                people would care.
+                My journey started with Information Science and technology,
+                then followed my curiosity into visual design, creative
+                communication and product marketing.
               </p>
 
               <div className="hero-actions">
@@ -127,9 +121,19 @@ function Home() {
           </div>
         </section>
 
-        <div className="marquee">
-          <div className="marquee-track">
-            TECH × DESIGN × GROWTH&nbsp;&nbsp;&nbsp; TECH × DESIGN × GROWTH
+        <div
+          className="marquee"
+          role="img"
+          aria-label="Technology, design and growth"
+        >
+          <div className="marquee-track" aria-hidden="true">
+            {[0, 1, 2].map((group) => (
+              <div className="marquee-group" key={group}>
+                {[0, 1, 2, 3, 4, 5].map((item) => (
+                  <span key={item}>TECH × DESIGN × GROWTH</span>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
 
@@ -140,8 +144,10 @@ function Home() {
             <h2>SELECTED WORK</h2>
 
             <p>
-              A mix of digital products, ML experiments, and design-led
-              projects.
+              A collection of digital product work shaped by experimentation,
+              problem-solving and curiosity. Each project reflects a different
+              way I approach ideas, understand users and shape useful
+              experiences.
             </p>
           </div>
 
